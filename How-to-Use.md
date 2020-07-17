@@ -1,6 +1,9 @@
-Here are the syntax to use the scripts.<br> 
-## mt_read/mt_modify usage examples<br>
-### Changing symbol<br>
+Here are the syntax how to use the scripts.
+
+## `mt_read/mt_modify`
+
+### Changing symbol
+
 `$ mt_read -i EURUSD1.hst -t hst-header | grep symbol`<br>
 `symbol = EURUSD`<br>
 `$ mt_modify -i EURUSD1.hst -t hst-header -m symbol=XXXYYY`<br>
@@ -18,13 +21,16 @@ Here are the syntax to use the scripts.<br>
 `$ mt_modify -i EURUSD1_0.fxt -t fxt-header -m pointSize=0.01`<br>
 `$ mt_read -i EURUSD1_0.fxt -t fxt-header | grep ^pointSize`<br>
 `pointSize = 0.01`<br>
-### Modifying HCC header values<br>
+
+### Modifying HCC header values
 `$ /opt/scripts/py/mt_read.py -i EURUSD1.hcc -t hcc-header | grep name`<br>
 `name = History`<br>
 `$ /opt/scripts/py/mt_modify.py -i EURUSD1.hcc -t hcc-header -m name=Foo`<br>
 `$ /opt/scripts/py/mt_read.py -i EURUSD1.hcc -t hcc-header | grep name`<br>
 `name = Foo`<br>
-### Modifying server files (.srv)<br>
+
+### Modifying server files (`.srv`)
+
 `$ mt_read -i FILE.srv -t srv | grep serverName`<br>
 `serverName = SomeValue`<br>
 `$ mt_modify -i FXCM-USDDemo01.srv -t srv -m serverName=Foo`<br>
@@ -32,8 +38,9 @@ Here are the syntax to use the scripts.<br>
 
 ## Key group param is only used for symbols.raw file format, where symbol entries are grouped.<br>
 
-### Modifying digits for specific symbol in symbols.raw<br>
-### Docker example:<br>
+### Modifying digits for specific symbol in symbols.raw
+
+### Docker example:
 
 `% docker run -it ea31337/ea-tester bash`<br>
 `/opt/scripts$ source .funcs.cmds.inc.sh`<br>
@@ -52,7 +59,7 @@ Here are the syntax to use the scripts.<br>
 `name = EURJPY`<br>
 `name = EURNZD`<br>
 `name = EURUSD`<br>
-`...`<br>
+`...`
 
 `$ mt_read -f ./history/symbols.raw -t symbols-raw | grep -A5 EURUSD`<br>
 `name = EURUSD`<br>
